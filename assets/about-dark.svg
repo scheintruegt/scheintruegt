@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" role="img" aria-labelledby="title">
+  <title id="title">A little about me</title>
+  <rect width="1200" height="410" rx="24" fill="#282332"/>
+  <circle cx="1050" cy="72" r="180" fill="#40344e"/>
+  <circle cx="1050" cy="72" r="115" fill="none" stroke="#d3c4e7" stroke-opacity=".18"/>
+  <path d="M1042 66l9 18 20 3-15 14 4 20-18-10-18 10 4-20-15-14 20-3z" fill="#d3c4e7" opacity=".8"/>
+  <text x="62" y="86" fill="#d8c8ed" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="5">✦ A LITTLE ABOUT ME</text>
+  <text x="62" y="156" fill="#fbf8ff" font-family="Arial,sans-serif" font-size="30" font-weight="700">Hey, I'm Samy — welcome to my corner of GitHub.</text>
+  <text x="62" y="208" fill="#c8c2d0" font-family="Arial,sans-serif" font-size="21">I'm interested in technology and design, and I like making</text>
+  <text x="62" y="244" fill="#c8c2d0" font-family="Arial,sans-serif" font-size="21">personal projects while learning as I go.</text>
+  <g fill="#e8e3f1" font-family="Arial,sans-serif" font-size="19">
+    <text x="62" y="298">🌙  Currently exploring: new languages, tools and ideas</text>
+    <text x="62" y="332">🛠  Making: personal projects and experiments</text>
+    <text x="62" y="366">🎧  Usually listening to: something with a good atmosphere</text>
+  </g>
+</svg>
