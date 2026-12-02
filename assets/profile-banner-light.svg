@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title">
+  <title id="title">Samuel Schnell</title>
+  <defs>
+    <clipPath id="avatar"><circle cx="150" cy="150" r="112"/></clipPath>
+  </defs>
+  <rect width="1200" height="300" rx="24" fill="#f2f2ef"/>
+  <circle cx="150" cy="150" r="112" fill="#ffffff" stroke="#b9b9b4" stroke-width="2"/>
+  <image href="https://raw.githubusercontent.com/scheintruegt/scheintruegt/main/4622e19b3d33094040221a3b1f0fd7f7.jpg" x="38" y="38" width="224" height="224" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar)"/>
+  <text x="310" y="132" fill="#111113" font-family="Georgia,serif" font-size="58">Samuel Schnell</text>
+  <text x="314" y="174" fill="#777780" font-family="Arial,sans-serif" font-size="20">scheintruegt</text>
+  <circle cx="1128" cy="150" r="3" fill="#4a4a4c"/>
+  <circle cx="1096" cy="150" r="3" fill="#777780"/>
+  <circle cx="1064" cy="150" r="3" fill="#aaaAa5"/>
+</svg>
