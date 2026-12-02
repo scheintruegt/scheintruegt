@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1eb">
+  <meta name="description" content="A little corner of the internet.">
+  <title>A little corner of the internet</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f1eb;
+      --ink: #282432;
+      --muted: #77717d;
+      --purple: #7d68a9;
+      --purple-dark: #4a3c68;
+      --lilac: #e8e0f0;
+      --line: #e5dfd9;
+      --white: #fffdfa;
+      --lime: #d3ec9a;
+      --shadow: 0 18px 50px rgba(58, 46, 69, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 86% 9%, rgba(216, 205, 235, .62), transparent 28rem),
+        var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(1050px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 38px 0 28px;
+    }
+
+    .topbar, .topbar nav, .eyebrow, .social-link, .footer {
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar {
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+
+    .wordmark {
+      color: var(--purple-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -.04em;
+      text-decoration: none;
+    }
+
+    .topbar nav { gap: 25px; }
+
+    .topbar nav a {
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .topbar nav a:hover, .topbar nav a:focus-visible { color: var(--purple-dark); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .profile-card, .content-card {
+      border: 1px solid rgba(95, 78, 114, .1);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 630px;
+      padding: 32px;
+      background: var(--purple-dark);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      isolation: isolate;
+    }
+
+    .profile-card::before, .profile-card::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+    }
+
+    .profile-card::before {
+      width: 360px;
+      height: 360px;
+      top: 50px;
+      right: -190px;
+    }
+
+    .profile-card::after {
+      width: 300px;
+      height: 300px;
+      top: 80px;
+      right: -160px;
+    }
+
+    .eyebrow {
+      gap: 9px;
+      color: rgba(255,255,255,.75);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 4px rgba(211,236,154,.13);
+    }
+
+    .portrait-wrap {
+      position: relative;
+      width: min(100%, 300px);
+      aspect-ratio: 1;
+      align-self: center;
+      margin: 34px 0 27px;
+      padding: 9px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 48% 48% 42% 42%;
+      transform: rotate(-2deg);
+    }
+
+    .portrait {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .portrait-label {
+      position: absolute;
+      right: -16px;
+      bottom: 20px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .02em;
+      transform: rotate(4deg);
+    }
+
+    .profile-copy { margin-top: auto; }
+
+    .profile-copy h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(42px, 5vw, 58px);
+      font-weight: 400;
+      letter-spacing: -.06em;
+      line-height: 1.02;
+    }
+
+    .profile-copy h1 span { color: #d8c6f3; font-style: italic; }
+
+    .profile-copy p {
+      max-width: 330px;
+      margin: 17px 0 0;
+      color: rgba(255,255,255,.76);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .right-column { display: flex; flex-direction: column; gap: 18px; }
+
+    .content-card {
+      padding: 27px;
+      background: rgba(255,253,250,.88);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 19px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      font-weight: 400;
+      letter-spacing: -.04em;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .social-list { display: grid; gap: 9px; }
+
+    .social-link {
+      min-height: 61px;
+      gap: 13px;
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+      text-decoration: none;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+
+    .social-link:hover, .social-link:focus-visible {
+      transform: translateY(-2px);
+      border-color: #c9badd;
+      background: #fcfaff;
+      outline: none;
+    }
+
+    .social-icon {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--lilac);
+      color: var(--purple-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .social-meta { flex: 1; min-width: 0; }
+    .social-name { display: block; font-size: 13px; font-weight: 700; }
+    .social-handle { display: block; overflow: hidden; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .social-arrow { color: var(--purple); font-size: 19px; }
+
+    .note-card {
+      position: relative;
+      overflow: hidden;
+      padding: 23px 26px;
+      border-radius: 22px;
+      background: var(--lilac);
+    }
+
+    .note-card::after {
+      content: "✳";
+      position: absolute;
+      top: -25px;
+      right: 12px;
+      color: rgba(125,104,169,.16);
+      font-size: 104px;
+      line-height: 1;
+      transform: rotate(-12deg);
+    }
+
+    .note-label {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 8px;
+      color: var(--purple-dark);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .note-card p:last-child {
+      position: relative;
+      z-index: 1;
+      max-width: 390px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      line-height: 1.4;
+    }
+
+    .footer {
+      justify-content: space-between;
+      gap: 12px;
+      padding: 25px 3px 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer a { color: var(--purple-dark); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 760px) {
+      .page { width: min(540px, calc(100% - 32px)); padding-top: 23px; }
+      .topbar { margin-bottom: 27px; }
+      .topbar nav { gap: 14px; }
+      .topbar nav a { font-size: 12px; }
+      .layout { grid-template-columns: 1fr; gap: 15px; }
+      .profile-card { min-height: 590px; padding: 25px; }
+      .portrait-wrap { width: min(67%, 275px); margin: 28px 0 22px; }
+      .content-card { padding: 23px; }
+    }
+
+    @media (max-width: 390px) {
+      .wordmark { font-size: 17px; }
+      .topbar nav { gap: 10px; }
+      .topbar nav a { font-size: 11px; }
+      .profile-card { min-height: 540px; }
+      .profile-copy h1 { font-size: 43px; }
+      .section-heading span { font-size: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Home">little corner ✳</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#socials">Find me</a>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="profile-card" id="about" aria-labelledby="profile-title">
+        <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> a small space online</div>
+        <div class="portrait-wrap">
+          <img class="portrait" src="./4622e19b3d33094040221a3b1f0fd7f7.jpg" alt="Anime character with soft, feathery wings">
+          <span class="portrait-label">✦ currently daydreaming</span>
+        </div>
+        <div class="profile-copy">
+          <h1 id="profile-title">hey, i'm <span>your name.</span></h1>
+          <p>A little introduction goes here. Share what you love, what you're making, or whatever feels like you.</p>
+        </div>
+      </section>
+
+      <div class="right-column">
+        <section class="content-card" id="socials" aria-labelledby="socials-title">
+          <div class="section-heading">
+            <h2 id="socials-title">Find me elsewhere</h2>
+            <span>the rest of my orbit</span>
+          </div>
+          <div class="social-list" id="social-list"></div>
+        </section>
+
+        <aside class="note-card">
+          <p class="note-label">A little note</p>
+          <p>“Making room for the things that make ordinary days feel a bit more magical.”</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>Made with a little bit of ✳</span>
+      <a href="#about">Back to the top ↑</a>
+    </footer>
+  </div>
+
+  <script>
+    // EDIT YOUR SOCIALS HERE: change the name, handle and URL for each card.
+    // Add or remove an object to match the places you actually use.
+    const socials = [
+      { name: "Instagram", handle: "@yourhandle", url: "https://instagram.com/yourhandle", icon: "ig" },
+      { name: "TikTok", handle: "@yourhandle", url: "https://tiktok.com/@yourhandle", icon: "tt" },
+      { name: "Discord", handle: "yourname", url: "https://discord.com/users/your-id", icon: "dc" },
+      { name: "GitHub", handle: "@yourhandle", url: "https://github.com/yourhandle", icon: "gh" }
+    ];
+
+    const socialList = document.querySelector("#social-list");
+    socials.forEach(({ name, handle, url, icon }) => {
+      const link = document.createElement("a");
+      link.className = "social-link";
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      const badge = document.createElement("span");
+      badge.className = "social-icon";
+      badge.setAttribute("aria-hidden", "true");
+      badge.textContent = icon;
+
+      const meta = document.createElement("span");
+      meta.className = "social-meta";
+      const title = document.createElement("span");
+      title.className = "social-name";
+      title.textContent = name;
+      const user = document.createElement("span");
+      user.className = "social-handle";
+      user.textContent = handle;
+      meta.append(title, user);
+
+      const arrow = document.createElement("span");
+      arrow.className = "social-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↗";
+      link.append(badge, meta, arrow);
+      socialList.append(link);
+    });
+  </script>
+</body>
+</html>
