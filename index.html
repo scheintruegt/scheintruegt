@@ -315,46 +315,6 @@
     .star-two { right: 66px; top: 23px; font-size: 18px; }
     .star-three { right: 202px; top: 67px; font-size: 11px; }
 
-    .socials {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 84px;
-      margin-bottom: 18px;
-    }
-
-    .social-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-height: 31px;
-      padding: 6px 9px;
-      border: 1px solid #414158;
-      border-radius: 7px;
-      background: #303044;
-      color: #eae8f4;
-      font-size: 11px;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background .16s ease, transform .16s ease;
-    }
-
-    .social-link:hover {
-      background: #3a3a50;
-      transform: translateY(-1px);
-    }
-
-    .social-icon {
-      display: grid;
-      width: 16px;
-      height: 16px;
-      place-items: center;
-      color: #d6d1ea;
-      font-size: 12px;
-    }
-
     .about {
       min-height: 230px;
       padding: 18px 28px 24px;
@@ -403,7 +363,6 @@
       .avatar-wrap { width: 210px; height: 210px; }
       .main { padding-inline: 20px; }
       .hero-copy { padding-left: 38px; }
-      .socials { flex-wrap: wrap; padding: 10px 0; }
     }
 
     @media (max-width: 680px) {
@@ -427,7 +386,6 @@
       .hero-copy { padding: 38px 20px 30px; }
       .hero h1 { font-size: 34px; }
       .hero-art { width: 220px; opacity: .35; }
-      .socials { justify-content: flex-start; }
       .about { padding-inline: 18px; }
     }
   </style>
@@ -475,12 +433,6 @@
           <span class="star star-three">●</span>
         </div>
       </section>
-
-      <nav class="socials" aria-label="Social links">
-        <a class="social-link" href="https://github.com/scheintruegt" target="_blank" rel="noopener noreferrer"><span class="social-icon">◎</span>GitHub&nbsp; YOUR USERNAME</a>
-        <a class="social-link" href="https://instagram.com/" target="_blank" rel="noopener noreferrer"><span class="social-icon">◎</span>Instagram&nbsp; YOUR HANDLE</a>
-        <a class="social-link" href="https://discord.com/" target="_blank" rel="noopener noreferrer"><span class="social-icon">◉</span>Discord&nbsp; say hello</a>
-      </nav>
 
       <section class="about" id="about">
         <h2>A little about me</h2>
