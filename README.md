@@ -1,21 +1,25 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-dark.svg" width="100%" alt="hello, internet">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="Samuel Schnell — personal GitHub space">
 </picture>
 
-<img src="4622e19b3d33094040221a3b1f0fd7f7.jpg" width="160" height="160" alt="Samuel Schnell">
+<img src="assets/profile.jpg" width="150" height="150" alt="Samuel Schnell" style="border-radius:50%; margin-top:-75px; border:8px solid #282332;">
 
-<br>
+<br><br>
 
-<a href="https://github.com/scheintruegt"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/GitHub-scheintruegt-282332?style=for-the-badge&logo=github&logoColor=d8c8ed"><img src="https://img.shields.io/badge/GitHub-scheintruegt-dfd7eb?style=for-the-badge&logo=github&logoColor=282332" alt="GitHub"></picture></a>
-<a href="https://slat.cc/samy"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Links-slat.cc/samy-40384f?style=for-the-badge&logo=linktree&logoColor=d8c8ed"><img src="https://img.shields.io/badge/Links-slat.cc/samy-dfd7eb?style=for-the-badge&logo=linktree&logoColor=282332" alt="Links"></picture></a>
-<a href="https://www.tiktok.com/@5hp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/TikTok-@5hp-40384f?style=for-the-badge&logo=tiktok&logoColor=d8c8ed"><img src="https://img.shields.io/badge/TikTok-@5hp-dfd7eb?style=for-the-badge&logo=tiktok&logoColor=282332" alt="TikTok"></picture></a>
+<a href="https://github.com/scheintruegt">
+  <img src="https://img.shields.io/badge/GitHub-scheintruegt-282332?style=for-the-badge&logo=github&logoColor=e1d7ff" alt="GitHub">
+</a>
+<a href="https://slat.cc/samy">
+  <img src="https://img.shields.io/badge/Links-slat.cc/samy-40384f?style=for-the-badge&logo=linktree&logoColor=e7c8df" alt="Links">
+</a>
+<a href="https://www.tiktok.com/@5hp">
+  <img src="https://img.shields.io/badge/TikTok-@5hp-40384f?style=for-the-badge&logo=tiktok&logoColor=e7c8df" alt="TikTok">
+</a>
 
-</div>
-
-<br>
+<br><br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg">
@@ -23,40 +27,22 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/wave-dark.svg">
-  <img src="assets/wave-light.svg" width="100%" alt="">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <img src="assets/stack-light.svg" width="100%" alt="Tech stack">
 </picture>
 
-## ⟡ Tech stack
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.svg">
+  <img src="assets/projects-light.svg" width="100%" alt="Selected projects">
+</picture>
 
-<p>
-  <img src="https://img.shields.io/badge/Python-49384f?style=flat-square&logo=python&logoColor=e7d9f7" alt="Python">
-  <img src="https://img.shields.io/badge/JavaScript-49384f?style=flat-square&logo=javascript&logoColor=e7d9f7" alt="JavaScript">
-  <img src="https://img.shields.io/badge/HTML5-49384f?style=flat-square&logo=html5&logoColor=e7d9f7" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-49384f?style=flat-square&logo=css3&logoColor=e7d9f7" alt="CSS3">
-  <img src="https://img.shields.io/badge/Git-49384f?style=flat-square&logo=git&logoColor=e7d9f7" alt="Git">
-</p>
-
-## ✧ A few things I've made
-
-| Project | A little about it |
-|:--|:--|
-| [**scheintruegt**](https://github.com/scheintruegt/scheintruegt) | My personal GitHub profile and little corner of the internet. |
-| [**Add your project**](https://github.com/scheintruegt) | Replace this row with one of your repositories. |
+<img src="https://github-readme-stats.vercel.app/api?username=scheintruegt&show_icons=true&hide_border=true&bg_color=242334&title_color=d4caf3&text_color=c9c5d8&icon_color=b9acf3" height="165" alt="GitHub stats">
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=scheintruegt&layout=compact&hide_border=true&bg_color=242334&title_color=d4caf3&text_color=c9c5d8" height="165" alt="Most used languages">
 
 <br>
 
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=scheintruegt&show_icons=true&hide_border=true&bg_color=282332&title_color=d8c8ed&text_color=c8c2d0&icon_color=b6a0d4">
-  <img src="https://github-readme-stats.vercel.app/api?username=scheintruegt&show_icons=true&hide_border=true&bg_color=282332&title_color=d8c8ed&text_color=c8c2d0" height="165" alt="GitHub stats">
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=scheintruegt&layout=compact&hide_border=true&bg_color=282332&title_color=d8c8ed&text_color=c8c2d0">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=scheintruegt&layout=compact&hide_border=true&bg_color=282332&title_color=d8c8ed&text_color=c8c2d0" height="165" alt="Most used languages">
-</picture>
+<a href="https://github.com/scheintruegt">
+  <img src="https://img.shields.io/badge/Explore-my%20profile-282332?style=flat-square&logo=github&logoColor=d8c8ed" alt="Explore profile">
+</a>
 
 </div>
-
-<p align="center"><sub>Thanks for stopping by — hope you find something you like ✦</sub></p>
