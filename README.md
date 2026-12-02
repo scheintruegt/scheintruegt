@@ -1,11 +1,12 @@
 <div align="center">
   <img src="assets/profile.jpg" width="150" height="150" alt="Samuel Schnell" style="border-radius:50%">
-  <h2>Samuel Schnell</h2>
+  <h1>Samuel Schnell</h1>
+  <p><strong>AI-assisted developer · building fast · learning faster</strong></p>
 </div>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg">
-  <img src="assets/about-light.svg" width="100%" alt="A little about me">
+  <img src="assets/about-light.svg" width="100%" alt="AI coding and adapt or die">
 </picture>
 
 <picture>
@@ -15,7 +16,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.svg">
-  <img src="assets/projects-light.svg" width="100%" alt="Selected projects">
+  <img src="assets/projects-light.svg" width="100%" alt="Build log">
 </picture>
 
 <div align="center">
