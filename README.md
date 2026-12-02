@@ -1,27 +1,19 @@
 <div align="center">
-  <img src="assets/profile.jpg" width="150" height="150" alt="Samuel Schnell" style="border-radius:50%">
-  <h1>Samuel Schnell</h1>
-  <p><strong>AI-assisted developer · building fast · learning faster</strong></p>
+  <img src="assets/profile.jpg" width="120" height="120" alt="Samuel Schnell" style="border-radius:50%">
 </div>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg">
-  <img src="assets/about-light.svg" width="100%" alt="AI coding and adapt or die">
-</picture>
+# Samuel Schnell
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-  <img src="assets/stack-light.svg" width="100%" alt="Tech stack">
-</picture>
+I build software, test ideas, and use AI as part of the process.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.svg">
-  <img src="assets/projects-light.svg" width="100%" alt="Build log">
-</picture>
+## About
 
-<div align="center">
+- Working with Python, JavaScript, HTML and CSS
+- Interested in AI tools, automation and small products
+- Learning by building
 
-<img src="https://github-readme-stats.vercel.app/api?username=scheintruegt&show_icons=true&hide_border=true&bg_color=171719&title_color=ffffff&text_color=d8d8d5&icon_color=b8b8b3" height="165" alt="GitHub stats">
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=scheintruegt&layout=compact&hide_border=true&bg_color=171719&title_color=ffffff&text_color=d8d8d5" height="165" alt="Most used languages">
+## Links
 
-</div>
+- [GitHub](https://github.com/scheintruegt)
+- [Links](https://slat.cc/samy)
+- [TikTok](https://www.tiktok.com/@5hp)
