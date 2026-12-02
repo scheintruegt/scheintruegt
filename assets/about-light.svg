@@ -1,10 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" role="img" aria-labelledby="title">
   <title id="title">A little about me</title>
-  <rect width="1200" height="410" rx="24" fill="#ede8f5"/>
-  <circle cx="1060" cy="205" r="210" fill="none" stroke="#7d68a9" stroke-opacity=".07"/>
-  <text x="58" y="70" fill="#65527f" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="4">✦ A LITTLE ABOUT ME</text>
-  <text x="58" y="126" fill="#211f24" font-family="Georgia,serif" font-size="34">Hey, I'm Samy — welcome to my corner of GitHub.</text>
-  <text x="58" y="174" fill="#5f5a6b" font-family="Arial,sans-serif" font-size="21">I'm interested in technology and design.</text>
-  <text x="58" y="207" fill="#5f5a6b" font-family="Arial,sans-serif" font-size="21">I like making small projects, experiments and things I can learn from.</text>
-  <g fill="#4d4858" font-family="Arial,sans-serif" font-size="19"><text x="58" y="270">🌙  Currently exploring  —  new languages, tools and ideas</text><text x="58" y="308">🛠  Making  —  personal projects and experiments</text><text x="58" y="346">🎧  Listening to  —  something with a good atmosphere</text></g>
+  <rect width="1200" height="410" rx="24" fill="#f2f2ef"/>
+  <circle cx="1060" cy="205" r="210" fill="none" stroke="#171719" stroke-opacity=".055"/>
+  <circle cx="1060" cy="205" r="155" fill="none" stroke="#171719" stroke-opacity=".045"/>
+  <text x="58" y="70" fill="#343434" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="4">✦ A LITTLE ABOUT ME</text>
+  <text x="58" y="126" fill="#111113" font-family="Georgia,serif" font-size="34">Hey, I'm Samy - welcome to my corner of GitHub.</text>
+  <text x="58" y="174" fill="#555557" font-family="Arial,sans-serif" font-size="21">I'm interested in technology and design.</text>
+  <text x="58" y="207" fill="#555557" font-family="Arial,sans-serif" font-size="21">I like making small projects, experiments and things I can learn from.</text>
+  <g fill="#303032" font-family="Arial,sans-serif" font-size="19">
+    <text x="58" y="270">Currently exploring - new languages, tools and ideas</text>
+    <text x="58" y="308">Making - personal projects and experiments</text>
+    <text x="58" y="346">Listening to - something with a good atmosphere</text>
+  </g>
 </svg>
