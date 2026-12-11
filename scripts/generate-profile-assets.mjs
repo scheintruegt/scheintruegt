@@ -143,7 +143,7 @@ const buttons = [
   { id: 'telegram', label: 'Telegram', chars: 8, bg: '#229ED9', fg: '#FFFFFF', icon: (x, y) => glyph(ICON.telegram, x, y, 24, '#FFFFFF') },
   { id: 'discord', label: 'Discord', chars: 7, bg: '#5865F2', fg: '#FFFFFF', icon: (x, y) => glyph(ICON.discord, x, y, 24, '#FFFFFF') },
   { id: 'github', label: 'GitHub', chars: 6, bg: '#0D0D0F', fg: '#FFFFFF', icon: (x, y) => glyph(GITHUB, x, y, 24, '#FFFFFF', 16) },
-  { id: 'website', label: 'scheintruegt.shit.vc', chars: 20, bg: '#FFFFFF', fg: '#111111', icon: (x, y) => clickIcon(x, y, 24, '#111111') },
+  { id: 'website', label: 'slat.cc/samy', chars: 12, bg: '#FFFFFF', fg: '#111111', icon: (x, y) => clickIcon(x, y, 24, '#111111') },
 ];
 
 function social() {
