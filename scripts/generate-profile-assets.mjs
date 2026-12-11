@@ -212,19 +212,22 @@ function about() {
         `<rect x="${pad}" y="${y}" width="${W - 2 * pad}" height="${rowH}" rx="16" fill="${C.item}"/>` +
         (bare ? '' : `<circle cx="${pad + 24}" cy="${y + rowH / 2}" r="14" fill="${C.icon}"/>`) +
         icon(pad + 24 - 9, y + rowH / 2 - 9) +
-        `<text x="${pad + 52}" y="${y + 29}" font-size="17.5" fill="${C.text}">${label}</text>`
+        `<text x="${pad + 52}" y="${y + 29}" font-size="17.5" fill="${C.text}">${label}</text>` +
+        `<text x="${W - pad - 20}" y="${y + 28}" font-size="13" font-weight="600" text-anchor="end" fill="${C.blobDim}" letter-spacing="1">${String(i + 1).padStart(2, '0')}</text>`
       );
     })
     .join('\n');
-  // heading badge: scalloped light badge with a dark heart
+  // heading: slowly turning scalloped badge with a feather, title, fading accent line
   const bx = pad + 20;
   const by = pad + 20;
   const body = `<rect width="${W}" height="${H}" rx="28" fill="${C.card}"/>
-<path d="${radial(bx, by, 18.5, 8, 0.085, Math.PI / 8)}" fill="${C.text}"/>
-${glyph(ICON.heart, bx - 11, by - 11, 22, C.card)}
-<text x="${pad + 52}" y="${by + 10}" font-size="29" font-weight="600" fill="${C.text}">I am</text>
+<defs><linearGradient id="line"><stop offset="0" stop-color="${C.accent}"/><stop offset=".12" stop-color="${C.blobDim}" stop-opacity=".7"/><stop offset="1" stop-color="${C.blobDim}" stop-opacity="0"/></linearGradient></defs>
+<g><path d="${radial(bx, by, 18.5, 8, 0.085, Math.PI / 8)}" fill="${C.blob}">${spin(bx, by, 40)}</path></g>
+<g transform="translate(${bx} ${by}) rotate(35) translate(0 11)"><path d="M0 0C8 -4 8 -16 0 -22C-8 -16 -8 -4 0 0Z" fill="${C.card}"/><path d="M0 2V-18" stroke="${C.blob}" stroke-width="1.6" stroke-linecap="round"/></g>
+<text x="${pad + 52}" y="${by + 10}" font-size="29" font-weight="600" fill="${C.text}">About me</text>
+<rect x="${pad}" y="${top - 18}" width="${W - 2 * pad}" height="2" rx="1" fill="url(#line)"/>
 ${rows}`;
-  write('about.svg', svg(W, H, body, 'I am: Fullstack-Developer, Fedora User, Open Source Lover, Google Hater, Goat'));
+  write('about.svg', svg(W, H, body, 'About me: Fullstack-Developer, Fedora User, Open Source Lover, Google Hater, Goat'));
 }
 
 mkdirSync(outDir, { recursive: true });
