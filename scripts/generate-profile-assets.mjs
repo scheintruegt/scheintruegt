@@ -80,6 +80,14 @@ const clickIcon = (x, y, size, fill) =>
   '<path d="M9 9l4.5 12 2-5 5-2z" stroke-linejoin="round"/>' +
   '<path d="M12 2v3M4.2 4.2l2.1 2.1M2 12h3M19.8 4.2l-2.1 2.1" fill="none" stroke-width="2"/></g>';
 
+// ---------- animation helpers (SMIL: renders inside <img> on GitHub) ----------
+const spin = (cx, cy, dur, dir = 1) =>
+  `<animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="${360 * dir} ${cx} ${cy}" dur="${dur}s" repeatCount="indefinite"/>`;
+const float = (dx, dy, dur, begin = 0) =>
+  `<animateTransform attributeName="transform" type="translate" values="0 0;${dx} ${dy};0 0" dur="${dur}s" begin="-${begin}s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>`;
+const pulse = (from, to, dur, begin = 0) =>
+  `<animate attributeName="opacity" values="${from};${to};${from}" dur="${dur}s" begin="-${begin}s" repeatCount="indefinite"/>`;
+
 // ---------- hero ----------
 function hero() {
   const H = 300;
@@ -107,18 +115,21 @@ function hero() {
 
   const body = `<defs>
 <clipPath id="card"><rect width="${W}" height="${H}" rx="28"/></clipPath>
-<clipPath id="face"><path d="${radial(cx, cy, 100, 8, 0.04, Math.PI / 8)}"/></clipPath>
+<clipPath id="face"><path d="${radial(cx, cy, 100, 8, 0.04, Math.PI / 8)}">${spin(cx, cy, 30)}</path></clipPath>
 </defs>
 <g clip-path="url(#card)">
 <rect width="${W}" height="${H}" fill="${C.card}"/>
-<g fill="${C.blob}">
+<g fill="${C.blob}">${float(-4, 6, 7)}
 <circle cx="800" cy="40" r="84"/><circle cx="738" cy="98" r="50"/><circle cx="716" cy="30" r="46"/>
 <circle cx="806" cy="132" r="46"/><circle cx="762" cy="148" r="30"/>
 </g>
-<g fill="${C.blobDim}"><ellipse cx="672" cy="300" rx="52" ry="42"/><circle cx="700" cy="262" r="20"/></g>
-<path d="${radial(822, 236, 40, 9, 0.16, 0.1, 3)}" fill="${C.chip}"/>
-<circle cx="822" cy="236" r="14" fill="${C.card}"/>
-<path d="${radial(cx, cy, 103, 8, 0.055)}" fill="${C.text}"/>
+<g fill="${C.blobDim}">${float(10, -8, 6, 2)}<ellipse cx="672" cy="300" rx="52" ry="42"/><circle cx="700" cy="262" r="20"/></g>
+<g>${spin(822, 236, 16)}<path d="${radial(822, 236, 40, 9, 0.16, 0.1, 3)}" fill="${C.chip}"/>
+<circle cx="822" cy="236" r="14" fill="${C.card}"/></g>
+<g>${spin(cx, cy, 30)}<path d="${radial(cx, cy, 103, 8, 0.055)}" fill="${C.text}"/></g>
+<g>${spin(cx, cy, 20, -1)}<circle cx="${cx}" cy="${cy}" r="116" fill="none" stroke="${C.text}" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 9" stroke-linecap="round"/>
+<circle cx="${cx}" cy="${cy - 116}" r="4.5" fill="${C.text}"/><circle cx="${cx}" cy="${cy + 116}" r="3" fill="${C.blobDim}"/></g>
+<g>${spin(cx, cy, 12)}<circle cx="${cx - 116}" cy="${cy}" r="3" fill="${C.text}">${pulse(1, 0.3, 2)}</circle></g>
 <g clip-path="url(#face)">
 <rect x="${ax}" y="${ay}" width="${AV}" height="${AV}" fill="#0b0b0d"/>
 <image x="${ax}" y="${ay}" width="${AV}" height="${AV}" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,${photo}"/>
