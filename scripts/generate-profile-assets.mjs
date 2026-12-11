@@ -14,14 +14,15 @@ const AVATAR = join(root, 'assets', 'profile.jpg');
 
 const W = 840; // design width of every card; README scales images to 100%
 const C = {
-  card: '#1C1C1E',
-  item: '#2C2C2E',
-  chip: '#3A3A3C',
-  icon: '#48484A',
-  text: '#E5E5E5',
-  muted: '#BDBDC1',
-  blob: '#D4D4D6',
-  blobDim: '#A6A6A9',
+  card: '#12141C',
+  item: '#1D2130',
+  chip: '#262B3D',
+  icon: '#343B57',
+  text: '#ECE9F4',
+  muted: '#A9A8C0',
+  blob: '#D9D4E8', // wing lavender
+  blobDim: '#6F7AA0', // slate blue
+  accent: '#C23B45', // tie red
 };
 const FONT = "'Google Sans','Product Sans','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif";
 
@@ -88,6 +89,14 @@ const float = (dx, dy, dur, begin = 0) =>
 const pulse = (from, to, dur, begin = 0) =>
   `<animate attributeName="opacity" values="${from};${to};${from}" dur="${dur}s" begin="-${begin}s" repeatCount="indefinite"/>`;
 
+// A feather pointing along -y from its quill base, swaying around that base.
+const feather = (x, y, angle, len, w, fill, opacity, sway, begin = 0) => {
+  const leaf = `M0 0C${w} ${f(-len * 0.2)} ${w} ${f(-len * 0.7)} 0 ${-len}C${-w} ${f(-len * 0.7)} ${-w} ${f(-len * 0.2)} 0 0Z`;
+  return `<g transform="translate(${x} ${y}) rotate(${angle})" opacity="${opacity}"><g>` +
+    `<animateTransform attributeName="transform" type="rotate" values="${-sway};${sway};${-sway}" dur="9s" begin="-${begin}s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>` +
+    `<path d="${leaf}" fill="${fill}"/><path d="M0 0V${f(-len * 0.9)}" stroke="${C.card}" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round"/></g></g>`;
+};
+
 // ---------- hero ----------
 function hero() {
   const H = 300;
@@ -114,27 +123,32 @@ function hero() {
   const c2 = chip(tx + c1.w + 8, 232, 'CSS, HTML, JS, node.js, Shell, Python', ICON.code, 37);
 
   const body = `<defs>
+<radialGradient id="glow"><stop offset="0" stop-color="${C.blobDim}" stop-opacity=".42"/><stop offset="1" stop-color="${C.blobDim}" stop-opacity="0"/></radialGradient>
 <clipPath id="card"><rect width="${W}" height="${H}" rx="28"/></clipPath>
 <clipPath id="face"><path d="${radial(cx, cy, 100, 8, 0.04, Math.PI / 8)}">${spin(cx, cy, 30)}</path></clipPath>
 </defs>
 <g clip-path="url(#card)">
 <rect width="${W}" height="${H}" fill="${C.card}"/>
-<g fill="${C.blob}">${float(-4, 6, 7)}
-<circle cx="800" cy="40" r="84"/><circle cx="738" cy="98" r="50"/><circle cx="716" cy="30" r="46"/>
-<circle cx="806" cy="132" r="46"/><circle cx="762" cy="148" r="30"/>
-</g>
-<g fill="${C.blobDim}">${float(10, -8, 6, 2)}<ellipse cx="672" cy="300" rx="52" ry="42"/><circle cx="700" cy="262" r="20"/></g>
-<g>${spin(822, 236, 16)}<path d="${radial(822, 236, 40, 9, 0.16, 0.1, 3)}" fill="${C.chip}"/>
-<circle cx="822" cy="236" r="14" fill="${C.card}"/></g>
+<circle cx="${cx}" cy="${cy}" r="190" fill="url(#glow)">${pulse(1, 0.55, 6)}</circle>
+<!-- wing: two layers of feathers fanning out of the top-right corner -->
+${[[200, 150, 0], [215, 150, 1.5], [230, 140, 3], [245, 125, 4.5], [260, 105, 6]]
+  .map(([ang, len, d]) => feather(838, -8, ang - 6, len + 14, 24, C.muted, 0.28, 3, d))
+  .join('')}
+${[[200, 150, 0], [215, 150, 1.5], [230, 140, 3], [245, 125, 4.5], [260, 105, 6]]
+  .map(([ang, len, d]) => feather(838, -8, ang, len, 22, C.blob, 0.9, 3, d))
+  .join('')}
+<g>${float(-6, 14, 7, 1)}${feather(792, 190, 28, 40, 8, C.blob, 0.7, 6, 2)}</g>
+<g>${float(4, 10, 5, 3)}${feather(822, 205, -20, 26, 5, C.blobDim, 0.9, 8, 4)}</g>
+<g fill="${C.blobDim}">${spin(812, 258, 18)}<path d="M812 244Q813.5 256.5 826 258Q813.5 259.5 812 272Q810.5 259.5 798 258Q810.5 256.5 812 244Z"/></g>
 <g>${spin(cx, cy, 30)}<path d="${radial(cx, cy, 103, 8, 0.055)}" fill="${C.text}"/></g>
 <g>${spin(cx, cy, 20, -1)}<circle cx="${cx}" cy="${cy}" r="116" fill="none" stroke="${C.text}" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 9" stroke-linecap="round"/>
-<circle cx="${cx}" cy="${cy - 116}" r="4.5" fill="${C.text}"/><circle cx="${cx}" cy="${cy + 116}" r="3" fill="${C.blobDim}"/></g>
+<circle cx="${cx}" cy="${cy - 116}" r="4.5" fill="${C.accent}"/><circle cx="${cx}" cy="${cy + 116}" r="3" fill="${C.blobDim}"/></g>
 <g>${spin(cx, cy, 12)}<circle cx="${cx - 116}" cy="${cy}" r="3" fill="${C.text}">${pulse(1, 0.3, 2)}</circle></g>
 <g clip-path="url(#face)">
-<rect x="${ax}" y="${ay}" width="${AV}" height="${AV}" fill="#0b0b0d"/>
+<rect x="${ax}" y="${ay}" width="${AV}" height="${AV}" fill="#0b0c12"/>
 <image x="${ax}" y="${ay}" width="${AV}" height="${AV}" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,${photo}"/>
 </g>
-<text x="${tx}" y="86" font-size="19" fill="${C.text}">i am</text>
+<text x="${tx}" y="86" font-size="19" fill="${C.accent}">i am</text>
 <text x="${tx - 3}" y="150" font-size="64" font-weight="700" fill="${C.text}" textLength="388" lengthAdjust="spacingAndGlyphs">scheintruegt</text>
 <text x="${tx}" y="190" font-size="18" fill="${C.muted}" textLength="${f(55 * 7.4)}" lengthAdjust="spacing">I enjoy building things, exploring new technologies and</text>
 <text x="${tx}" y="215" font-size="18" fill="${C.muted}" textLength="${f(58 * 7.4)}" lengthAdjust="spacing">creating projects that make everyday life a little better.</text>
@@ -153,7 +167,7 @@ const BTN_GAP = 10; // gap between buttons (half on each side of a slice)
 const buttons = [
   { id: 'telegram', label: 'Telegram', chars: 8, bg: '#229ED9', fg: '#FFFFFF', icon: (x, y) => glyph(ICON.telegram, x, y, 24, '#FFFFFF') },
   { id: 'discord', label: 'Discord', chars: 7, bg: '#5865F2', fg: '#FFFFFF', icon: (x, y) => glyph(ICON.discord, x, y, 24, '#FFFFFF') },
-  { id: 'github', label: 'GitHub', chars: 6, bg: '#0D0D0F', fg: '#FFFFFF', icon: (x, y) => glyph(GITHUB, x, y, 24, '#FFFFFF', 16) },
+  { id: 'github', label: 'GitHub', chars: 6, bg: '#0A0B10', fg: '#FFFFFF', icon: (x, y) => glyph(GITHUB, x, y, 24, '#FFFFFF', 16) },
   { id: 'website', label: 'slat.cc/samy', chars: 12, bg: '#FFFFFF', fg: '#111111', icon: (x, y) => clickIcon(x, y, 24, '#111111') },
 ];
 
