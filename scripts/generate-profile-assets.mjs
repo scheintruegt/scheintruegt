@@ -177,18 +177,19 @@ function about() {
   const top = 90;
   const items = [
     ['Fullstack-Developer', (x, y) => glyph(ICON.code, x, y, 18, C.text)],
-    ['Fedora User', (x, y) => `<circle cx="${f(x + 9)}" cy="${f(y + 9)}" r="7" fill="#fff"/>` + glyph(ICON.fedora, x - 1, y - 1, 20, '#8E8E93')],
+    // Fedora: the logo replaces the grey circle (third value); white disc underneath fills the "f" cut-out.
+    ['Fedora User', (x, y) => `<circle cx="${f(x + 9)}" cy="${f(y + 9)}" r="13" fill="#fff"/>` + glyph(ICON.fedora, x - 5, y - 5, 28, C.icon), true],
     ['Open Source Lover', (x, y) => glyph(ICON.heart, x, y, 18, C.text)],
     ['Google Hater', (x, y) => `<circle cx="${f(x + 9)}" cy="${f(y + 9)}" r="7" fill="none" stroke="${C.text}" stroke-width="2"/><path d="M${f(x + 4)} ${f(y + 14)}L${f(x + 14)} ${f(y + 4)}" stroke="${C.text}" stroke-width="2"/>`],
     ['Goat', (x, y) => glyph(ICON.star, x, y, 18, C.text)],
   ];
   const H = top + items.length * rowH + (items.length - 1) * gap + pad;
   const rows = items
-    .map(([label, icon], i) => {
+    .map(([label, icon, bare], i) => {
       const y = top + i * (rowH + gap);
       return (
         `<rect x="${pad}" y="${y}" width="${W - 2 * pad}" height="${rowH}" rx="16" fill="${C.item}"/>` +
-        `<circle cx="${pad + 24}" cy="${y + rowH / 2}" r="14" fill="${C.icon}"/>` +
+        (bare ? '' : `<circle cx="${pad + 24}" cy="${y + rowH / 2}" r="14" fill="${C.icon}"/>`) +
         icon(pad + 24 - 9, y + rowH / 2 - 9) +
         `<text x="${pad + 52}" y="${y + 29}" font-size="17.5" fill="${C.text}">${label}</text>`
       );
