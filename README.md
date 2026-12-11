@@ -8,4 +8,4 @@
 --><a href="https://scheintruegt.shit.vc"><img src="assets/profile/social-website.svg" width="28.095%" alt="scheintruegt.shit.vc"></a><!--
 --><img src="assets/profile/social-cap-right.svg" width="11.905%" alt=""></p>
 
-<p align="center"><img src="assets/profile/about.svg" width="100%" alt="I am: UI designer in Figma, Fullstack-developer, Into MD3, Open-source lover, CachyOS user, Hater of big corporations that makes you pay and have ads"></p>
+<p align="center"><img src="assets/profile/about.svg" width="100%" alt="I am: Fullstack-Developer, Fedora User, Open Source Lover, Google Hater, Goat"></p>

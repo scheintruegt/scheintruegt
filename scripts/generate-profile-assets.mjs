@@ -52,6 +52,7 @@ const ICON = {
   user: 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
   palette:
     'M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z',
+  star: 'M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z',
   heart:
     'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
   telegram:
@@ -172,13 +173,12 @@ function about() {
   const gap = 8;
   const top = 90;
   const items = [
-    ['UI designer in Figma', (x, y) => glyph(ICON.user, x, y, 18, C.text)],
-    ['Fullstack-developer', (x, y) => glyph(ICON.code, x, y, 18, C.text)],
-    ['Into MD3', (x, y) => glyph(ICON.palette, x, y, 18, C.text)],
-    ['Open-source lover', (x, y) => glyph(ICON.heart, x, y, 18, C.text)],
-    // CachyOS logo, approximated: a heavy "C" ring with a notch.
-    ['CachyOS user', (x, y) => `<path d="M${f(x + 13)} ${f(y + 3.5)}A6.5 6.5 0 1 0 ${f(x + 13)} ${f(y + 14.5)}" fill="none" stroke="${C.text}" stroke-width="3"/><rect x="${f(x + 8.5)}" y="${f(y + 7.5)}" width="6" height="3" fill="${C.text}"/>`],
-    ['Hater of big corporations that makes you pay and have ads', (x, y) => `<rect x="${f(x + 7.8)}" y="${f(y + 1.5)}" width="2.4" height="9" rx="1.2" fill="${C.text}"/><circle cx="${f(x + 9)}" cy="${f(y + 15)}" r="1.5" fill="${C.text}"/>`],
+    ['Fullstack-Developer', (x, y) => glyph(ICON.code, x, y, 18, C.text)],
+    // Fedora logo, approximated: a ring with an "f" stem and crossbar.
+    ['Fedora User', (x, y) => `<circle cx="${f(x + 9)}" cy="${f(y + 9)}" r="7.5" fill="none" stroke="${C.text}" stroke-width="2"/><path d="M${f(x + 9)} ${f(y + 14)}V${f(y + 7)}a2 2 0 0 1 2-2h1M${f(x + 6.5)} ${f(y + 8.5)}h5" fill="none" stroke="${C.text}" stroke-width="1.8" stroke-linecap="round"/>`],
+    ['Open Source Lover', (x, y) => glyph(ICON.heart, x, y, 18, C.text)],
+    ['Google Hater', (x, y) => `<circle cx="${f(x + 9)}" cy="${f(y + 9)}" r="7" fill="none" stroke="${C.text}" stroke-width="2"/><path d="M${f(x + 4)} ${f(y + 14)}L${f(x + 14)} ${f(y + 4)}" stroke="${C.text}" stroke-width="2"/>`],
+    ['Goat', (x, y) => glyph(ICON.star, x, y, 18, C.text)],
   ];
   const H = top + items.length * rowH + (items.length - 1) * gap + pad;
   const rows = items
@@ -200,7 +200,7 @@ function about() {
 ${glyph(ICON.heart, bx - 11, by - 11, 22, C.card)}
 <text x="${pad + 52}" y="${by + 10}" font-size="29" font-weight="600" fill="${C.text}">I am</text>
 ${rows}`;
-  write('about.svg', svg(W, H, body, 'I am: UI designer in Figma, Fullstack-developer, Into MD3, Open-source lover, CachyOS user, Hater of big corporations that makes you pay and have ads'));
+  write('about.svg', svg(W, H, body, 'I am: Fullstack-Developer, Fedora User, Open Source Lover, Google Hater, Goat'));
 }
 
 mkdirSync(outDir, { recursive: true });
