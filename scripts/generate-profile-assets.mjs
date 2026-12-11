@@ -130,20 +130,13 @@ function hero() {
 <g clip-path="url(#card)">
 <rect width="${W}" height="${H}" fill="${C.card}"/>
 <circle cx="${cx}" cy="${cy}" r="190" fill="url(#glow)">${pulse(1, 0.55, 6)}</circle>
-<!-- wing: two layers of feathers fanning out of the top-right corner -->
-${[[200, 150, 0], [215, 150, 1.5], [230, 140, 3], [245, 125, 4.5], [260, 105, 6]]
-  .map(([ang, len, d]) => feather(838, -8, ang - 6, len + 14, 24, C.muted, 0.28, 3, d))
+<!-- wing: three feathers fanning out of the top-right corner -->
+${[[205, 140, 0], [225, 130, 3], [245, 108, 6]]
+  .map(([ang, len, d]) => feather(838, -8, ang, len, 20, C.blob, 0.85, 3, d))
   .join('')}
-${[[200, 150, 0], [215, 150, 1.5], [230, 140, 3], [245, 125, 4.5], [260, 105, 6]]
-  .map(([ang, len, d]) => feather(838, -8, ang, len, 22, C.blob, 0.9, 3, d))
-  .join('')}
-<g>${float(-6, 14, 7, 1)}${feather(792, 190, 28, 40, 8, C.blob, 0.7, 6, 2)}</g>
-<g>${float(4, 10, 5, 3)}${feather(822, 205, -20, 26, 5, C.blobDim, 0.9, 8, 4)}</g>
-<g fill="${C.blobDim}">${spin(812, 258, 18)}<path d="M812 244Q813.5 256.5 826 258Q813.5 259.5 812 272Q810.5 259.5 798 258Q810.5 256.5 812 244Z"/></g>
 <g>${spin(cx, cy, 30)}<path d="${radial(cx, cy, 103, 8, 0.055)}" fill="${C.text}"/></g>
 <g>${spin(cx, cy, 20, -1)}<circle cx="${cx}" cy="${cy}" r="116" fill="none" stroke="${C.text}" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 9" stroke-linecap="round"/>
-<circle cx="${cx}" cy="${cy - 116}" r="4.5" fill="${C.accent}"/><circle cx="${cx}" cy="${cy + 116}" r="3" fill="${C.blobDim}"/></g>
-<g>${spin(cx, cy, 12)}<circle cx="${cx - 116}" cy="${cy}" r="3" fill="${C.text}">${pulse(1, 0.3, 2)}</circle></g>
+<circle cx="${cx}" cy="${cy - 116}" r="4.5" fill="${C.accent}"/></g>
 <g clip-path="url(#face)">
 <rect x="${ax}" y="${ay}" width="${AV}" height="${AV}" fill="#0b0c12"/>
 <image x="${ax}" y="${ay}" width="${AV}" height="${AV}" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,${photo}"/>
