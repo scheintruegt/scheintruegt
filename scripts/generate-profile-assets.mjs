@@ -177,7 +177,7 @@ function about() {
   const top = 90;
   const items = [
     ['Fullstack-Developer', (x, y) => glyph(ICON.code, x, y, 18, C.text)],
-    ['Fedora User', (x, y) => glyph(ICON.fedora, x - 1, y - 1, 20, C.text)],
+    ['Fedora User', (x, y) => `<circle cx="${f(x + 9)}" cy="${f(y + 9)}" r="7" fill="#fff"/>` + glyph(ICON.fedora, x - 1, y - 1, 20, '#8E8E93')],
     ['Open Source Lover', (x, y) => glyph(ICON.heart, x, y, 18, C.text)],
     ['Google Hater', (x, y) => `<circle cx="${f(x + 9)}" cy="${f(y + 9)}" r="7" fill="none" stroke="${C.text}" stroke-width="2"/><path d="M${f(x + 4)} ${f(y + 14)}L${f(x + 14)} ${f(y + 4)}" stroke="${C.text}" stroke-width="2"/>`],
     ['Goat', (x, y) => glyph(ICON.star, x, y, 18, C.text)],
