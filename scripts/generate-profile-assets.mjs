@@ -94,7 +94,7 @@ const feather = (x, y, angle, len, w, fill, opacity, sway, begin = 0) => {
   const leaf = `M0 0C${w} ${f(-len * 0.2)} ${w} ${f(-len * 0.7)} 0 ${-len}C${-w} ${f(-len * 0.7)} ${-w} ${f(-len * 0.2)} 0 0Z`;
   return `<g transform="translate(${x} ${y}) rotate(${angle})" opacity="${opacity}"><g>` +
     `<animateTransform attributeName="transform" type="rotate" values="${-sway};${sway};${-sway}" dur="9s" begin="-${begin}s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>` +
-    `<path d="${leaf}" fill="${fill}"/><path d="M0 0V${f(-len * 0.9)}" stroke="${C.card}" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round"/></g></g>`;
+    `<path d="${leaf}" fill="${fill}"/></g></g>`;
 };
 
 // ---------- hero ----------
@@ -123,19 +123,17 @@ function hero() {
   const c2 = chip(tx + c1.w + 8, 232, 'CSS, HTML, JS, node.js, Shell, Python', ICON.code, 37);
 
   const body = `<defs>
-<radialGradient id="glow"><stop offset="0" stop-color="${C.blobDim}" stop-opacity=".42"/><stop offset="1" stop-color="${C.blobDim}" stop-opacity="0"/></radialGradient>
 <clipPath id="card"><rect width="${W}" height="${H}" rx="28"/></clipPath>
 <clipPath id="face"><path d="${radial(cx, cy, 100, 8, 0.04, Math.PI / 8)}">${spin(cx, cy, 30)}</path></clipPath>
 </defs>
 <g clip-path="url(#card)">
 <rect width="${W}" height="${H}" fill="${C.card}"/>
-<circle cx="${cx}" cy="${cy}" r="190" fill="url(#glow)">${pulse(1, 0.55, 6)}</circle>
 <!-- wing: three feathers fanning out of the top-right corner -->
 ${[[205, 140, 0], [225, 130, 3], [245, 108, 6]]
   .map(([ang, len, d]) => feather(838, -8, ang, len, 20, C.blob, 0.85, 3, d))
   .join('')}
 <g>${spin(cx, cy, 30)}<path d="${radial(cx, cy, 103, 8, 0.055)}" fill="${C.text}"/></g>
-<g>${spin(cx, cy, 20, -1)}<circle cx="${cx}" cy="${cy}" r="116" fill="none" stroke="${C.text}" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 9" stroke-linecap="round"/>
+<g>${spin(cx, cy, 20, -1)}<circle cx="${cx}" cy="${cy}" r="116" fill="none" stroke="${C.text}" stroke-opacity=".3" stroke-width="1" stroke-dasharray="2 8" stroke-linecap="round"/>
 <circle cx="${cx}" cy="${cy - 116}" r="4.5" fill="${C.accent}"/></g>
 <g clip-path="url(#face)">
 <rect x="${ax}" y="${ay}" width="${AV}" height="${AV}" fill="#0b0c12"/>
@@ -212,8 +210,7 @@ function about() {
         `<rect x="${pad}" y="${y}" width="${W - 2 * pad}" height="${rowH}" rx="16" fill="${C.item}"/>` +
         (bare ? '' : `<circle cx="${pad + 24}" cy="${y + rowH / 2}" r="14" fill="${C.icon}"/>`) +
         icon(pad + 24 - 9, y + rowH / 2 - 9) +
-        `<text x="${pad + 52}" y="${y + 29}" font-size="17.5" fill="${C.text}">${label}</text>` +
-        `<text x="${W - pad - 20}" y="${y + 28}" font-size="13" font-weight="600" text-anchor="end" fill="${C.blobDim}" letter-spacing="1">${String(i + 1).padStart(2, '0')}</text>`
+        `<text x="${pad + 52}" y="${y + 29}" font-size="17.5" fill="${C.text}">${label}</text>`
       );
     })
     .join('\n');
@@ -221,11 +218,9 @@ function about() {
   const bx = pad + 20;
   const by = pad + 20;
   const body = `<rect width="${W}" height="${H}" rx="28" fill="${C.card}"/>
-<defs><linearGradient id="line"><stop offset="0" stop-color="${C.accent}"/><stop offset=".12" stop-color="${C.blobDim}" stop-opacity=".7"/><stop offset="1" stop-color="${C.blobDim}" stop-opacity="0"/></linearGradient></defs>
 <g><path d="${radial(bx, by, 18.5, 8, 0.085, Math.PI / 8)}" fill="${C.blob}">${spin(bx, by, 40)}</path></g>
-<g transform="translate(${bx} ${by}) rotate(35) translate(0 11)"><path d="M0 0C8 -4 8 -16 0 -22C-8 -16 -8 -4 0 0Z" fill="${C.card}"/><path d="M0 2V-18" stroke="${C.blob}" stroke-width="1.6" stroke-linecap="round"/></g>
+<g transform="translate(${bx} ${by}) rotate(35) translate(0 11)"><path d="M0 0C8 -4 8 -16 0 -22C-8 -16 -8 -4 0 0Z" fill="${C.card}"/></g>
 <text x="${pad + 52}" y="${by + 10}" font-size="29" font-weight="600" fill="${C.text}">About me</text>
-<rect x="${pad}" y="${top - 18}" width="${W - 2 * pad}" height="2" rx="1" fill="url(#line)"/>
 ${rows}`;
   write('about.svg', svg(W, H, body, 'About me: Fullstack-Developer, Fedora User, Open Source Lover, Google Hater, Goat'));
 }
