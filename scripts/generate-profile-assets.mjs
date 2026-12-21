@@ -56,6 +56,9 @@ const ICON = {
   star: 'M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z',
   heart:
     'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
+  // TikTok logo (Simple Icons).
+  tiktok:
+    'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z',
   telegram:
     'M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z',
   discord:
@@ -71,12 +74,6 @@ const GITHUB =
 // Draws an icon from a `grid`-unit path at (x, y) with the given pixel size.
 const glyph = (d, x, y, size, fill, grid = 24) =>
   `<path transform="translate(${f(x)} ${f(y)}) scale(${f(size / grid)})" d="${d}" fill="${fill}"/>`;
-
-// Cursor with spark rays, used by the website button.
-const clickIcon = (x, y, size, fill) =>
-  `<g transform="translate(${f(x)} ${f(y)}) scale(${f(size / 24)})" fill="${fill}" stroke="${fill}" stroke-linecap="round">` +
-  '<path d="M9 9l4.5 12 2-5 5-2z" stroke-linejoin="round"/>' +
-  '<path d="M12 2v3M4.2 4.2l2.1 2.1M2 12h3M19.8 4.2l-2.1 2.1" fill="none" stroke-width="2"/></g>';
 
 // ---------- animation helpers (SMIL: renders inside <img> on GitHub) ----------
 const spin = (cx, cy, dur, dir = 1) =>
@@ -155,13 +152,13 @@ const buttons = [
   { id: 'telegram', label: 'Telegram', chars: 8, bg: '#229ED9', fg: '#FFFFFF', icon: (x, y) => glyph(ICON.telegram, x, y, 24, '#FFFFFF') },
   { id: 'discord', label: 'Discord', chars: 7, bg: '#5865F2', fg: '#FFFFFF', icon: (x, y) => glyph(ICON.discord, x, y, 24, '#FFFFFF') },
   { id: 'github', label: 'GitHub', chars: 6, bg: '#120A05', fg: '#FFFFFF', icon: (x, y) => glyph(GITHUB, x, y, 24, '#FFFFFF', 16) },
-  { id: 'website', label: 'slat.cc/samy', chars: 12, bg: '#FFFFFF', fg: '#111111', icon: (x, y) => clickIcon(x, y, 24, '#111111') },
+  { id: 'tiktok', label: 'TikTok', chars: 6, bg: '#000000', fg: '#FFFFFF', icon: (x, y) => glyph(ICON.tiktok, x, y, 24, '#FFFFFF') },
 ];
 
 function social() {
   const pad = 16;
   const slices = buttons.map((b) => {
-    const textLen = f(b.chars * (b.id === 'website' ? 8 : 8.4));
+    const textLen = f(b.chars * 8.4);
     const w = pad + 24 + 10 + textLen + pad;
     const sliceW = Math.round(w + BTN_GAP);
     const x = (sliceW - w) / 2;
