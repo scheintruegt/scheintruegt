@@ -138,12 +138,11 @@ ${[[205, 140, 0], [225, 130, 3], [245, 108, 6]]
 </g>
 <text x="${tx}" y="86" font-size="19" fill="${C.accent}">i am</text>
 <text x="${tx - 3}" y="150" font-size="64" font-weight="700" fill="${C.text}" textLength="388" lengthAdjust="spacingAndGlyphs">scheintruegt</text>
-<text x="${tx}" y="190" font-size="18" fill="${C.muted}" textLength="${f(55 * 7.4)}" lengthAdjust="spacing">I enjoy building things, exploring new technologies and</text>
-<text x="${tx}" y="215" font-size="18" fill="${C.muted}" textLength="${f(58 * 7.4)}" lengthAdjust="spacing">creating projects that make everyday life a little better.</text>
+<text x="${tx}" y="198" font-size="18" fill="${C.muted}" textLength="${f(13 * 7.4)}" lengthAdjust="spacing">adapt or die.</text>
 ${c1.svg}
 ${c2.svg}
 </g>`;
-  write('hero.svg', svg(W, H, body, 'scheintruegt - I enjoy building things, exploring new technologies and creating projects that make everyday life a little better. Cologne, Germany. CSS, HTML, JS, node.js, Shell, Python'));
+  write('hero.svg', svg(W, H, body, 'scheintruegt - adapt or die. Cologne, Germany. CSS, HTML, JS, node.js, Shell, Python'));
 }
 
 // ---------- social row ----------
