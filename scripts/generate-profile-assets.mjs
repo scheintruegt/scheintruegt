@@ -14,15 +14,15 @@ const AVATAR = join(root, 'assets', 'profile.jpg');
 
 const W = 840; // design width of every card; README scales images to 100%
 const C = {
-  card: '#12141C',
-  item: '#1D2130',
-  chip: '#262B3D',
-  icon: '#343B57',
-  text: '#ECE9F4',
-  muted: '#A9A8C0',
-  blob: '#D9D4E8', // wing lavender
-  blobDim: '#6F7AA0', // slate blue
-  accent: '#C23B45', // tie red
+  card: '#1A130D',
+  item: '#2A211A',
+  chip: '#2E241B',
+  icon: '#4A3622',
+  text: '#EDE4D8',
+  muted: '#A89684',
+  blob: '#E0B98C', // wing parchment
+  blobDim: '#7A5C3A', // muted brown
+  accent: '#E8934A', // amber
 };
 const FONT = "'Google Sans','Product Sans','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif";
 
@@ -136,7 +136,7 @@ ${[[205, 140, 0], [225, 130, 3], [245, 108, 6]]
 <g>${spin(cx, cy, 20, -1)}<circle cx="${cx}" cy="${cy}" r="116" fill="none" stroke="${C.text}" stroke-opacity=".3" stroke-width="1" stroke-dasharray="2 8" stroke-linecap="round"/>
 <circle cx="${cx}" cy="${cy - 116}" r="4.5" fill="${C.accent}"/></g>
 <g clip-path="url(#face)">
-<rect x="${ax}" y="${ay}" width="${AV}" height="${AV}" fill="#0b0c12"/>
+<rect x="${ax}" y="${ay}" width="${AV}" height="${AV}" fill="#0E0A07"/>
 <image x="${ax}" y="${ay}" width="${AV}" height="${AV}" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,${photo}"/>
 </g>
 <text x="${tx}" y="86" font-size="19" fill="${C.accent}">i am</text>
@@ -158,7 +158,7 @@ const BTN_GAP = 10; // gap between buttons (half on each side of a slice)
 const buttons = [
   { id: 'telegram', label: 'Telegram', chars: 8, bg: '#229ED9', fg: '#FFFFFF', icon: (x, y) => glyph(ICON.telegram, x, y, 24, '#FFFFFF') },
   { id: 'discord', label: 'Discord', chars: 7, bg: '#5865F2', fg: '#FFFFFF', icon: (x, y) => glyph(ICON.discord, x, y, 24, '#FFFFFF') },
-  { id: 'github', label: 'GitHub', chars: 6, bg: '#0A0B10', fg: '#FFFFFF', icon: (x, y) => glyph(GITHUB, x, y, 24, '#FFFFFF', 16) },
+  { id: 'github', label: 'GitHub', chars: 6, bg: '#0E0A07', fg: '#FFFFFF', icon: (x, y) => glyph(GITHUB, x, y, 24, '#FFFFFF', 16) },
   { id: 'website', label: 'slat.cc/samy', chars: 12, bg: '#FFFFFF', fg: '#111111', icon: (x, y) => clickIcon(x, y, 24, '#111111') },
 ];
 
