@@ -14,15 +14,15 @@ const AVATAR = join(root, 'assets', 'profile.jpg');
 
 const W = 840; // design width of every card; README scales images to 100%
 const C = {
-  card: '#1A130D',
-  item: '#2A211A',
-  chip: '#2E241B',
-  icon: '#4A3622',
-  text: '#EDE4D8',
-  muted: '#A89684',
-  blob: '#E0B98C', // wing parchment
+  card: '#1E120B',
+  item: '#2F2018',
+  chip: '#33241A',
+  icon: '#5A3820',
+  text: '#F3E5D2',
+  muted: '#B09478',
+  blob: '#EBB777', // wing parchment
   blobDim: '#7A5C3A', // muted brown
-  accent: '#E8934A', // amber
+  accent: '#F59A32', // amber
 };
 const FONT = "'Google Sans','Product Sans','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif";
 
@@ -54,9 +54,6 @@ const ICON = {
   palette:
     'M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z',
   star: 'M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z',
-  // Fedora logo (Simple Icons).
-  fedora:
-    'M12.001 0C5.376 0 .008 5.369.004 11.992H.002v9.287h.002A2.726 2.726 0 0 0 2.73 24h9.275c6.626-.004 11.993-5.372 11.993-11.997C23.998 5.375 18.628 0 12 0zm2.431 4.94c2.015 0 3.917 1.543 3.917 3.671 0 .197.001.395-.03.619a1.002 1.002 0 0 1-1.137.893 1.002 1.002 0 0 1-.842-1.175 2.61 2.61 0 0 0 .013-.337c0-1.207-.987-1.672-1.92-1.672-.934 0-1.775.784-1.777 1.672.016 1.027 0 2.046 0 3.07l1.732-.012c1.352-.028 1.368 2.009.016 1.998l-1.748.013c-.004.826.006.677.002 1.093 0 0 .015 1.01-.016 1.776-.209 2.25-2.124 4.046-4.424 4.046-2.438 0-4.448-1.993-4.448-4.437.073-2.515 2.078-4.492 4.603-4.469l1.409-.01v1.996l-1.409.013h-.007c-1.388.04-2.577.984-2.6 2.47a2.438 2.438 0 0 0 2.452 2.439c1.356 0 2.441-.987 2.441-2.437l-.001-7.557c0-.14.005-.252.02-.407.23-1.848 1.883-3.256 3.754-3.256z',
   heart:
     'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
   telegram:
@@ -64,8 +61,8 @@ const ICON = {
   discord:
     'M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z',
 };
-// Fedora logo split into its badge silhouette and the "f" so each can be filled separately.
-const [FEDORA_BADGE, FEDORA_F] = ICON.fedora.split('zm').map((d, n) => (n ? 'M12.001 0m' + d : d + 'z'));
+// Official Arch Linux logo, 256x256 grid.
+const ARCH = 'm127.98 12.07c-10.316 25.309-16.543 41.855-28.031 66.41 7.043 7.4609 15.691 16.156 29.734 25.977-15.098-6.207-25.395-12.445-33.094-18.918-14.703 30.68-37.742 74.391-84.492 158.39 36.746-21.219 65.23-34.293 91.773-39.289-1.1406-4.8945-1.7852-10.195-1.7422-15.734l0.042969-1.1719c0.58203-23.551 12.828-41.645 27.336-40.418 14.508 1.2266 25.781 21.316 25.199 44.867-0.10938 4.4219-0.60938 8.6914-1.4805 12.641 26.258 5.1328 54.438 18.18 90.684 39.105-7.1484-13.156-13.527-25.016-19.621-36.316-9.5938-7.4336-19.605-17.117-40.023-27.594 14.035 3.6406 24.082 7.8516 31.914 12.555-61.941-115.32-66.957-130.66-88.199-180.5z';
 
 // Octicon mark-github, 16x16 grid.
 const GITHUB =
@@ -136,7 +133,7 @@ ${[[205, 140, 0], [225, 130, 3], [245, 108, 6]]
 <g>${spin(cx, cy, 20, -1)}<circle cx="${cx}" cy="${cy}" r="116" fill="none" stroke="${C.text}" stroke-opacity=".3" stroke-width="1" stroke-dasharray="2 8" stroke-linecap="round"/>
 <circle cx="${cx}" cy="${cy - 116}" r="4.5" fill="${C.accent}"/></g>
 <g clip-path="url(#face)">
-<rect x="${ax}" y="${ay}" width="${AV}" height="${AV}" fill="#0E0A07"/>
+<rect x="${ax}" y="${ay}" width="${AV}" height="${AV}" fill="#120A05"/>
 <image x="${ax}" y="${ay}" width="${AV}" height="${AV}" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,${photo}"/>
 </g>
 <text x="${tx}" y="86" font-size="19" fill="${C.accent}">i am</text>
@@ -158,7 +155,7 @@ const BTN_GAP = 10; // gap between buttons (half on each side of a slice)
 const buttons = [
   { id: 'telegram', label: 'Telegram', chars: 8, bg: '#229ED9', fg: '#FFFFFF', icon: (x, y) => glyph(ICON.telegram, x, y, 24, '#FFFFFF') },
   { id: 'discord', label: 'Discord', chars: 7, bg: '#5865F2', fg: '#FFFFFF', icon: (x, y) => glyph(ICON.discord, x, y, 24, '#FFFFFF') },
-  { id: 'github', label: 'GitHub', chars: 6, bg: '#0E0A07', fg: '#FFFFFF', icon: (x, y) => glyph(GITHUB, x, y, 24, '#FFFFFF', 16) },
+  { id: 'github', label: 'GitHub', chars: 6, bg: '#120A05', fg: '#FFFFFF', icon: (x, y) => glyph(GITHUB, x, y, 24, '#FFFFFF', 16) },
   { id: 'website', label: 'slat.cc/samy', chars: 12, bg: '#FFFFFF', fg: '#111111', icon: (x, y) => clickIcon(x, y, 24, '#111111') },
 ];
 
@@ -196,8 +193,7 @@ function about() {
   const top = 90;
   const items = [
     ['Fullstack-Developer', (x, y) => glyph(ICON.code, x, y, 18, C.text)],
-    // Fedora: the logo replaces the grey circle (third value).
-    ['Fedora User', (x, y) => glyph(FEDORA_BADGE, x - 5, y - 5, 28, C.icon) + glyph(FEDORA_F, x - 5, y - 5, 28, '#fff'), true],
+    ['Arch User', (x, y) => glyph(ARCH, x, y, 18, C.text, 256)],
     ['Open Source Lover', (x, y) => glyph(ICON.heart, x, y, 18, C.text)],
     ['Google Hater', (x, y) => `<circle cx="${f(x + 9)}" cy="${f(y + 9)}" r="7" fill="none" stroke="${C.text}" stroke-width="2"/><path d="M${f(x + 4)} ${f(y + 14)}L${f(x + 14)} ${f(y + 4)}" stroke="${C.text}" stroke-width="2"/>`],
     ['Goat', (x, y) => glyph(ICON.star, x, y, 18, C.text)],
@@ -222,7 +218,7 @@ function about() {
 <g transform="translate(${bx} ${by}) rotate(35) translate(0 11)"><path d="M0 0C8 -4 8 -16 0 -22C-8 -16 -8 -4 0 0Z" fill="${C.card}"/></g>
 <text x="${pad + 52}" y="${by + 10}" font-size="29" font-weight="600" fill="${C.text}">About me</text>
 ${rows}`;
-  write('about.svg', svg(W, H, body, 'About me: Fullstack-Developer, Fedora User, Open Source Lover, Google Hater, Goat'));
+  write('about.svg', svg(W, H, body, 'About me: Fullstack-Developer, Arch User, Open Source Lover, Google Hater, Goat'));
 }
 
 mkdirSync(outDir, { recursive: true });
